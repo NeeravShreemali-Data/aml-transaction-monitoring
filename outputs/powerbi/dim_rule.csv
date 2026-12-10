@@ -1,0 +1,7 @@
+rule_code,rule_name,rationale,starting_threshold,operating_threshold
+R1_STRUCTURING,"Cash structuring under $10,000","Several cash amounts of $8,000 to $9,999 (CAD) from one account at one bank within 24 hours: splitting cash to stay under the large cash reporting threshold.",2.0,3.0
+R2_FAN_OUT,Fan-out to many receivers,One account pays many different accounts in a day: a common way to spread funds.,5.0,20.0
+R3_FAN_IN,Fan-in from many senders,One account is paid by many different accounts in a day: a common way to gather funds.,5.0,6.0
+R4_PASS_THROUGH,Pass-through of funds,Money in and money out of an account on the same day are nearly equal and large: the account may be a pass-through ('mule') account.,0.9,
+R5_RETURN_FLOW,Money returns to its sender,"An account sends money and the receiver sends money back within 72 hours: a two-step cycle, often used to make funds look like ordinary business.",1.0,2.0
+R6_CONVERT_THEN_PAY,"Currency conversion, then payments out",An account converts money into another currency inside its own wallet and pays other accounts the same day: changing currency is a common layering step. The threshold is the day's outgoing amount in US dollars.,10000.0,

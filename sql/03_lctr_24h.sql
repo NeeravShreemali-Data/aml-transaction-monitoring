@@ -16,6 +16,7 @@ SELECT txn_id, ts, txn_date, t_min, from_acct, to_bank_id, to_acct,
        amount_paid_cad, is_laundering
 FROM stg_transactions
 WHERE payment_format = 'Cash' AND is_self_transfer = 0;
+CREATE INDEX ix_cash_conductor ON int_cash_txns (to_bank_id, from_acct, t_min);
 
 DROP TABLE IF EXISTS fct_cash_windows;
 CREATE TABLE fct_cash_windows AS

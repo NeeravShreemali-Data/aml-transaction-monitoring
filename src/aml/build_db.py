@@ -22,7 +22,7 @@ SQL_FILES = [
 ]
 
 
-def derive_fx_rates(path=TRANS_FILE) -> dict[str, tuple[float, int]]:
+def derive_fx_rates(path) -> dict[str, tuple[float, int]]:
     """Units of each currency per 1 US dollar, from transactions paid in US
     dollars and received in another currency (median of the implied rates)."""
     rates: dict[str, list[float]] = defaultdict(list)
@@ -38,16 +38,16 @@ def derive_fx_rates(path=TRANS_FILE) -> dict[str, tuple[float, int]]:
     return out
 
 
-def write_fx_seed(rates) -> None:
-    SEED_DIR.mkdir(parents=True, exist_ok=True)
-    with open(SEED_DIR / "fx_rates_implied.csv", "w", newline="") as f:
+def write_fx_seed(rates, seed_file) -> None:
+    seed_file.parent.mkdir(parents=True, exist_ok=True)
+    with open(seed_file, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["currency", "units_per_usd", "observations"])
         for cur in sorted(rates):
             w.writerow([cur, f"{rates[cur][0]:.8g}", rates[cur][1]])
 
 
-def parse_patterns(path=PATTERNS_FILE):
+def parse_patterns(path):
     """Yield (attempt_id, typology, detail, transaction fields...) rows."""
     attempt = 0
     typology = detail = None
@@ -65,7 +65,7 @@ def parse_patterns(path=PATTERNS_FILE):
                 yield [attempt, typology, detail] + line.split(",")
 
 
-def load_raw(con: sqlite3.Connection) -> int:
+def load_raw(con: sqlite3.Connection, trans_file, accounts_file, patterns_file, seed_file) -> int:
     con.executescript(
         """
         DROP TABLE IF EXISTS raw_transactions;
@@ -87,18 +87,18 @@ def load_raw(con: sqlite3.Connection) -> int:
         CREATE TABLE seed_fx_rates (currency TEXT PRIMARY KEY, units_per_usd REAL, observations INTEGER);
         """
     )
-    with open(TRANS_FILE, newline="") as f:
+    with open(trans_file, newline="") as f:
         r = csv.reader(f)
         next(r)
         rows = ((i, *row) for i, row in enumerate(r, start=1))
         con.executemany("INSERT INTO raw_transactions VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", rows)
-    with open(ACCOUNTS_FILE, newline="") as f:
+    with open(accounts_file, newline="") as f:
         r = csv.reader(f)
         next(r)
         con.executemany("INSERT INTO raw_accounts VALUES (?,?,?,?,?)", r)
     con.executemany("INSERT INTO raw_patterns VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                    parse_patterns())
-    with open(SEED_DIR / "fx_rates_implied.csv", newline="") as f:
+                    parse_patterns(patterns_file))
+    with open(seed_file, newline="") as f:
         r = csv.reader(f)
         next(r)
         con.executemany("INSERT INTO seed_fx_rates VALUES (?,?,?)", r)
@@ -111,26 +111,31 @@ def run_sql(con: sqlite3.Connection, name: str) -> None:
     con.commit()
 
 
-def main() -> None:
+def build(trans_file=TRANS_FILE, accounts_file=ACCOUNTS_FILE, patterns_file=PATTERNS_FILE,
+          seed_file=SEED_DIR / "fx_rates_implied.csv", db_path=DB_PATH,
+          expected_rows=EXPECTED_TRANSACTIONS, derive_seed=True, verbose=True) -> None:
     t0 = time.time()
-    rates = derive_fx_rates()
-    write_fx_seed(rates)
-    if DB_PATH.exists():
-        DB_PATH.unlink()
-    con = sqlite3.connect(DB_PATH)
+    if derive_seed:
+        write_fx_seed(derive_fx_rates(trans_file), seed_file)
+    if db_path.exists():
+        db_path.unlink()
+    con = sqlite3.connect(db_path)
     con.execute("PRAGMA journal_mode=OFF")
     con.execute("PRAGMA synchronous=OFF")
-    n = load_raw(con)
-    if n != EXPECTED_TRANSACTIONS:
-        raise SystemExit(f"Expected {EXPECTED_TRANSACTIONS:,} transactions, loaded {n:,}")
-    print(f"raw layer loaded: {n:,} transactions ({time.time() - t0:.0f}s)")
+    n = load_raw(con, trans_file, accounts_file, patterns_file, seed_file)
+    if expected_rows is not None and n != expected_rows:
+        raise SystemExit(f"Expected {expected_rows:,} transactions, loaded {n:,}")
+    if verbose:
+        print(f"raw layer loaded: {n:,} transactions ({time.time() - t0:.0f}s)")
     for name in SQL_FILES:
         t = time.time()
         run_sql(con, name)
-        print(f"{name} done ({time.time() - t:.0f}s)")
+        if verbose:
+            print(f"{name} done ({time.time() - t:.0f}s)")
     con.close()
-    print(f"database built at {DB_PATH} in {time.time() - t0:.0f}s")
+    if verbose:
+        print(f"database built at {db_path} in {time.time() - t0:.0f}s")
 
 
 if __name__ == "__main__":
-    main()
+    build()
