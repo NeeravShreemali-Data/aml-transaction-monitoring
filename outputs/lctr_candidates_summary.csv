@@ -1,0 +1,5 @@
+aggregation_type,trigger_type,cash_txns_in_window,party_days,laundering_txns
+beneficiary,aggregated,21756,19050,3
+beneficiary,single,129251,126724,29
+conductor,aggregated,60957,18086,60
+conductor,single,129251,113821,29

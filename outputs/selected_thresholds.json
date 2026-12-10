@@ -1,0 +1,26 @@
+{
+  "100": {
+    "R1_STRUCTURING": 3,
+    "R2_FAN_OUT": 20,
+    "R3_FAN_IN": 25,
+    "R5_RETURN_FLOW": 2
+  },
+  "250": {
+    "R1_STRUCTURING": 3,
+    "R2_FAN_OUT": 20,
+    "R3_FAN_IN": 12,
+    "R5_RETURN_FLOW": 2
+  },
+  "500": {
+    "R1_STRUCTURING": 3,
+    "R2_FAN_OUT": 20,
+    "R3_FAN_IN": 6,
+    "R5_RETURN_FLOW": 2
+  },
+  "1000": {
+    "R1_STRUCTURING": 3,
+    "R2_FAN_OUT": 14,
+    "R3_FAN_IN": 5,
+    "R5_RETURN_FLOW": 1
+  }
+}

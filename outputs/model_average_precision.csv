@@ -1,0 +1,8 @@
+feature_set,model,average_precision
+behaviour,logistic,0.0517964904555503
+behaviour,gradient_boosting,0.2001321287880723
+behaviour without conversions,logistic,0.026645434539887256
+behaviour without conversions,gradient_boosting,0.07548543771086975
+with payment format,logistic,0.07368303398093025
+with payment format,gradient_boosting,0.28600814008787234
+base rate,-,0.0033878033944763405
