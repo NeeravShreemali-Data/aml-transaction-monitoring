@@ -33,7 +33,9 @@ flagged AS (
         COALESCE(s.out_usd >= th.r6 AND s.n_self_fx >= 1, 0)                  AS hit_r6_convert_then_pay
     FROM scored s CROSS JOIN th
 )
-SELECT acct, txn_date, risk_score, daily_rank,
+SELECT acct,
+       CAST(substr(acct, 1, instr(acct, '|') - 1) AS INTEGER) AS bank_id,
+       txn_date, risk_score, daily_rank,
        CASE WHEN daily_rank <= (SELECT alerts_per_day FROM cfg_capacity) THEN 1 ELSE 0 END AS in_model_queue,
        hit_r1_structuring, hit_r2_fan_out, hit_r3_fan_in, hit_r4_pass_through,
        hit_r5_return_flow, hit_r6_convert_then_pay,

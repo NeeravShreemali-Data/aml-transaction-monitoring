@@ -1,0 +1,1161 @@
+bank_id,bank_name
+1,Arbor Savings Bank
+3,China Bank #14
+4,China Bank #3
+5,UK Bank #0
+6,India Bank #0
+7,India Bank #25
+8,Canada Bank #12
+9,Russia Bank #16
+10,National Bank of Laramie
+11,Finland Bank #0
+12,National Bank of the East
+14,China Bank #13
+15,Japan Bank #0
+16,India Bank #32
+19,Australia Bank #3
+20,China Bank #6
+21,Japan Bank #18
+22,Germany Bank #65
+23,Germany Bank #18
+24,Japan Bank #41
+26,UK Bank #32
+27,Mexico Bank #8
+28,Australia Bank #0
+29,Brazil Bank #10
+70,Oasis Thrift
+71,India Bank #2
+110,Brazil Bank #7
+112,Switzerland Bank #11
+113,Israel Bank #1
+115,Brazil Bank #6
+116,Switzerland Bank #9
+117,Switzerland Bank #10
+118,Switzerland Bank #8
+119,Israel Bank #6
+121,Saudi Arabia Bank #6
+124,Crytpo Bank #4
+126,Crytpo Bank #5
+210,Canada Bank #27
+211,UK Bank #29
+212,UK Bank #7
+213,Mexico Bank #0
+214,Canada Bank #26
+217,Israel Bank #5
+220,National Bank of Pittsburgh
+222,Saudi Arabia Bank #5
+223,Saudi Arabia Bank #4
+225,Crytpo Bank #9
+287,Russia Bank #63
+410,Germany Bank #126
+513,National Bank of New Orleans
+701,First Bank of Springfield
+795,First Bank of Montpelier
+908,Plandor Savings Bank
+1024,France Bank #51
+1047,Flagstone Federal Bank
+1068,National Bank of Detroit
+1124,First Bank of Plattsburg
+1132,Mexico Bank #16
+1198,Israel Bank #7
+1241,Flagstone Bancorp
+1244,Bank of Arkadelphia
+1267,China Bank #2
+1292,Savings Bank of Seattle
+1299,France Bank #40
+1362,Golden Bancorp
+1411,Bank of the South
+1412,First Bank of Indianapolis
+1420,Golden Bancorp
+1457,National Bank of Helena
+1467,Plandor Trust Bank
+1490,Italy Bank #95
+1501,Germany Bank #239
+1502,Portugal Bank #43
+1522,Spain Bank #23
+1547,Italy Bank #49
+1588,National Bank of Boston
+1601,Acme Cooperative Bank
+1655,Germany Bank #10
+1665,Savings Bank of Los Angeles
+1669,Germany Bank #38
+1674,Savings Bank of Topeka
+1686,Brownstone Credit Union
+1688,Arbor Thrift
+1729,Willows Bancorp
+1853,Bank of New York
+1916,Slovakia Bank #106
+2053,First Bank of Tampa
+2385,Hearthstone Savings Bank
+2439,Savings Bank of Huron
+2454,Spruce Community Bank
+2467,Germany Bank #88
+2591,France Bank #75
+2627,Mountain Trust Bank
+2824,Future Cooperative Bank
+2843,Sappo Bancorp
+2845,Sea Bank
+2915,France Bank #85
+2947,Savings Bank of Butte
+2952,Sunrise Credit Union
+2991,Savings Bank of Sacramento
+3045,Austria Bank #20
+3051,Acme Community Bank
+3123,Spain Bank #64
+3144,Savings Bank of Phoenix
+3149,Acme Federal Bank
+3229,Arbor Savings Bank
+3242,Plateau Community Bank
+3335,Spain Bank #450
+3420,Savings Bank of Huron
+3489,Ireland Bank #71
+3514,France Bank #28
+3652,China Bank #72
+3655,Netherlands Bank #72
+3698,First Bank of Springfield
+3881,France Bank #33
+4242,National Bank of Portland
+4259,Germany Bank #21
+4403,Spruce Trust Bank
+4503,Golden Thrift
+4523,Savings Bank of Detroit
+4600,Spain Bank #123
+4726,Savings Bank of Huron
+4766,First Bank of Fort Wayne
+4866,First Bank of Los Angeles
+5140,Bank of Laramie
+5175,Germany Bank #59
+5328,Germany Bank #553
+5329,Belgium Bank #252
+5365,France Bank #656
+5394,First Bank of Danbury
+5425,Germany Bank #536
+5464,Italy Bank #86
+5466,Italy Bank #98
+5627,China Bank #9
+5836,Savings Bank of New York
+6010,Bank of Fort Wayne
+6030,Netherlands Bank #55
+6052,Germany Bank #317
+6075,Savings Bank of Billings
+6129,National Bank of Boston
+6156,Bank of Cleveland
+6179,Acme Trust Bank
+6276,National Bank of Tuscon
+6625,Portugal Bank #128
+6803,First Bank of Lacrosse
+7042,Sappo Federal Bank
+7195,Spain Bank #68
+7478,Savings Bank of Huron
+7548,Germany Bank #7
+7675,Germany Bank #1
+8074,Spain Bank #642
+8248,China Bank #39
+8354,Bank of Pittsburgh
+8455,Slovenia Bank #777
+8539,Netherlands Bank #411
+8595,First Bank of Watertown
+8623,Savings Bank of Fairfield
+8771,Sappo Bank
+8798,National Bank of Arkadelphia
+8805,National Bank of Denver
+8823,France Bank #658
+8888,Belgium Bank #417
+9129,National Bank of Danbury
+9209,China Bank #67
+9328,China Bank #11
+9371,Future Bank
+9417,China Bank #23
+9482,Future Bancorp
+9571,China Bank #65
+9587,China Bank #69
+9608,China Bank #105
+9665,Japan Bank #42
+9679,Japan Bank #8
+9691,China Bank #24
+10057,Japan Bank #13
+10060,Japan Bank #22
+10099,Japan Bank #46
+10232,Regents Thrift
+10344,First Bank of Tampa
+10404,Italy Bank #685
+10441,Germany Bank #133
+10605,Japan Bank #49
+10614,National Bank of Arkadelphia
+10642,First Bank of Springfield
+10709,Italy Bank #1106
+10813,Japan Bank #55
+11030,City National Trust Bank
+11056,Germany Bank #214
+11107,Savings Bank of New Orleans
+11128,Japan Bank #52
+11157,Savings Bank of Miami
+11296,Savings Bank of Milford
+11318,First Bank of Arkadelphia
+11402,Japan Bank #53
+11405,Savings Bank of Dallas
+11471,Willows Community Bank
+11474,First Bank of Butte
+11642,First Bank of New Orleans
+11657,Italy Bank #73
+11687,Japan Bank #62
+11808,Japan Bank #58
+11813,Savings Bank of Fairfield
+11838,Japan Bank #235
+11852,Netherlands Bank #4
+11899,Bank of Butte
+11904,Bank of Billings
+11974,The Pine Federal Bank
+12004,Italy Bank #53
+12019,Japan Bank #47
+12129,Japan Bank #148
+12278,China Bank #62
+12359,First Bank of Tuscon
+12381,Bank of the East
+12446,Bank of Boston
+12461,France Bank #192
+12513,Germany Bank #74
+12561,Spain Bank #37
+12719,Bank of New Orleans
+12735,Bank of Hartford
+12797,Italy Bank #304
+12803,National Bank of Milford
+12963,Belgium Bank #79
+12979,Savings Bank of Albany
+13029,India Bank #59
+13037,First Bank of Hartford
+13057,France Bank #35
+13067,China Bank #204
+13078,India Bank #36
+13083,Italy Bank #17
+13145,First Bank of Dallas
+13154,India Bank #38
+13157,India Bank #40
+13184,India Bank #17
+13264,First Bank of Los Angeles
+13265,Germany Bank #137
+13327,Hilltop Community Bank
+13345,Netherlands Bank #113
+13432,Hearthstone Savings Bank
+13516,Germany Bank #16
+13554,France Bank #8
+13649,China Bank #303
+13659,India Bank #44
+13667,India Bank #127
+13858,Italy Bank #97
+13862,Germany Bank #58
+13917,Bank of Laramie
+13959,Belgium Bank #258
+13969,India Bank #58
+14011,Germany Bank #105
+14077,Bank of Portland
+14099,Willows Thrift
+14233,Germany Bank #57
+14254,Italy Bank #587
+14277,Belgium Bank #677
+14290,Germany Bank #116
+14325,National Bank of Huron
+14329,Austria Bank #466
+14387,Bank of Montpelier
+14433,Bank of Springfield
+14549,Savings Bank of Fairfield
+14629,India Bank #148
+14650,Greece Bank #44
+14657,Germany Bank #80
+14663,Germany Bank #234
+14757,India Bank #41
+14766,India Bank #67
+14804,Spruce Savings Bank
+15010,France Bank #290
+15040,First Bank of Harrisburg
+15055,Germany Bank #92
+15085,National Bank of Laramie
+15180,Austria Bank #31
+15231,Finland Bank #109
+15385,India Bank #54
+15447,National Bank of Philadelphia
+15643,Spain Bank #114
+15695,National Bank of Harrisburg
+15723,Baltech Community Bank
+15730,Regents Trust Bank
+15747,First Bank of Lacrosse
+15895,India Bank #46
+15916,Bank of Augusta
+15964,Spain Bank #208
+15980,Hilltop Bancorp
+16011,Austria Bank #107
+16031,Savings Bank of Phoenix
+16109,Acme Federal Bank
+16136,Heath Savings Bank
+16163,First Bank of Boston
+16224,Capital Trust Bank
+16254,Belgium Bank #152
+16333,Plateau Credit Union
+16354,Germany Bank #124
+16388,Germany Bank #19
+16408,India Bank #702
+16418,Germany Bank #62
+16450,France Bank #119
+16535,The Pine Trust Bank
+16586,Savings Bank of Danbury
+16606,Mountain Bank
+16643,Italy Bank #6
+16649,Russia Bank #13
+16678,Russia Bank #23
+16787,Russia Bank #18
+16788,Savings Bank of Sacramento
+16792,Russia Bank #25
+16847,Belgium Bank #886
+16871,Italy Bank #194
+16927,Russia Bank #21
+16941,Spain Bank #66
+16991,Netherlands Bank #127
+17120,Russia Bank #24
+17174,Germany Bank #305
+17222,First Bank of Houston
+17246,Savings Bank of Newport
+17321,Austria Bank #233
+17327,First Bank of Danbury
+17400,National Bank of Springfield
+17401,National Bank of the Valley
+17425,Baltech Thrift
+17491,Russia Bank #180
+17554,Russia Bank #53
+17610,Italy Bank #201
+17615,Germany Bank #32
+17708,Mountain Savings Bank
+17729,Bank of Laramie
+17732,First Bank of Albany
+17748,Bank of Cleveland
+17753,City National Bank
+17769,Netherlands Bank #507
+17854,Italy Bank #293
+17861,Germany Bank #207
+17863,Spain Bank #341
+18015,First Bank of Tampa
+18049,Spain Bank #1392
+18067,China Bank #4
+18097,China Bank #8
+18107,China Bank #37
+18135,China Bank #310
+18180,Spain Bank #499
+18196,China Bank #29
+18200,China Bank #10
+18230,France Bank #523
+18324,Savings Bank of Topeka
+18405,Russia Bank #40
+18428,Italy Bank #13
+18460,Portugal Bank #473
+18475,China Bank #20
+18511,Bank of Denver
+18549,National Bank of Omaha
+18617,First Bank of Detroit
+18679,Savings Bank of Plattsburg
+18819,Savings Bank of Newport
+18902,Sea Bank
+18951,Italy Bank #527
+19023,Portugal Bank #371
+19318,China Bank #38
+19329,First Bank of Chicago
+19474,National Bank of the South
+19477,China Bank #41
+19535,First Bank of Tampa
+19542,Germany Bank #151
+19593,China Bank #59
+19601,Bank of Portsmouth
+19723,China Bank #15
+19740,China Bank #16
+19746,First Bank of Tuscon
+19818,China Bank #64
+19888,Savings Bank of Butte
+19890,Hearthstone Bancorp
+19925,Japan Bank #36
+20226,Spruce Bank
+20486,UK Bank #34
+20727,Germany Bank #164
+20846,Spain Bank #1116
+20861,France Bank #747
+20898,Bank of Seattle
+21174,Bank of the West
+21258,Brownstone Trust Bank
+21360,Bank of Providence
+21381,China Bank #30
+21387,Greece Bank #77
+21550,First Bank of New Orleans
+21568,UK Bank #30
+21575,First Bank of the North
+21611,The Pine Thrift
+21615,China Bank #340
+21745,Austria Bank #2
+21749,Spain Bank #9
+21813,First Bank of Los Angeles
+21831,Germany Bank #179
+21884,UK Bank #33
+21918,Belgium Bank #87
+21940,First Bank of Tampa
+22062,Germany Bank #851
+22091,UK Bank #44
+22155,UK Bank #40
+22164,Spruce Cooperative Bank
+22205,Bank of the West
+22345,Savings Bank of Harrisburg
+22422,UK Bank #41
+22541,UK Bank #47
+22575,UK Bank #5
+22732,Brook Federal Bank
+22736,Plandor Savings Bank
+22758,Germany Bank #120
+22775,Austria Bank #90
+22806,Germany Bank #160
+22828,Bank of Chicago
+22957,UK Bank #43
+23003,Spain Bank #112
+23146,China Bank #19
+23289,UK Bank #94
+23331,UK Bank #62
+23344,Germany Bank #99
+23370,UK Bank #175
+23402,Bank of Fairfield
+23525,France Bank #100
+23537,Capital Trust Bank
+23538,Bank of the West
+23554,France Bank #400
+23555,Ireland Bank #96
+23673,UK Bank #58
+23691,Spain Bank #81
+23833,Arbor Federal Bank
+23842,First Bank of Dallas
+23885,Brownstone Bancorp
+24032,Desert Bancorp
+24132,Savings Bank of Indianapolis
+24144,France Bank #52
+24161,First Bank of Chicago
+24224,UK Bank #53
+24482,France Bank #103
+24515,Savings Bank of Fairfield
+24544,China Bank #225
+24550,National Bank of Springfield
+24779,Canada Bank #1
+24811,Germany Bank #594
+24840,Croatia Bank #36
+24850,Italy Bank #84
+24856,Canada Bank #11
+24922,Canada Bank #33
+24941,Canada Bank #15
+24963,Germany Bank #60
+25075,National Bank of Harrisburg
+25113,Canada Bank #32
+25170,Canada Bank #28
+25202,Canada Bank #36
+25309,Croatia Bank #546
+25337,Austria Bank #1754
+25534,Canada Bank #43
+25536,Belgium Bank #26
+25547,First Bank of Phoenix
+25637,Arbor Bancorp
+25749,Fieldstone Federal Bank
+25768,France Bank #46
+25847,Canada Bank #10
+25866,Spain Bank #110
+25981,Bank of Helena
+26024,Hilltop Trust Bank
+26174,Canada Bank #63
+26302,Canada Bank #51
+26414,Canada Bank #46
+26442,National Bank of Fort Wayne
+26463,Germany Bank #286
+26580,Lithuania Bank #122
+26624,France Bank #54
+26698,Savings Bank of Lacrosse
+26818,Germany Bank #261
+26860,Spain Bank #12
+27103,Germany Bank #898
+27140,Germany Bank #76
+27217,Germany Bank #543
+27241,Germany Bank #48
+27288,Belgium Bank #226
+27402,Germany Bank #589
+27444,Savings Bank of Fairfield
+27564,Savings Bank of Newbury
+27621,Australia Bank #20
+27637,Spruce Bancorp
+27684,Ireland Bank #358
+27755,Australia Bank #47
+27920,France Bank #1005
+27995,Australia Bank #16
+28094,Australia Bank #27
+28183,Slovakia Bank #547
+28222,Australia Bank #33
+28237,Australia Bank #26
+28248,Australia Bank #44
+28255,Bank of Augusta
+28317,Australia Bank #30
+28416,Australia Bank #45
+28531,Australia Bank #52
+28611,Australia Bank #162
+28627,Portugal Bank #5
+28628,Australia Bank #38
+28629,Italy Bank #364
+28690,Australia Bank #34
+28693,National Bank of Albany
+28694,Desert Bancorp
+28711,Germany Bank #360
+28717,Germany Bank #711
+28726,Netherlands Bank #195
+28768,Australia Bank #63
+28771,Savings Bank of Lacrosse
+28779,Australia Bank #62
+28800,National Bank of Montpelier
+28827,First Bank of Tuscon
+29003,The Pine Savings Bank
+29056,Australia Bank #161
+29064,Australia Bank #49
+29069,France Bank #444
+29089,Acme Thrift
+29115,Australia Bank #268
+29191,China Bank #374
+29251,Bank of Detroit
+29279,National Bank of Tuscon
+29317,Bank of Watertown
+29404,Savings Bank of Laramie
+29435,France Bank #1273
+29467,Japan Bank #35
+29664,Australia Bank #39
+29685,The Pine Credit Union
+29715,China Bank #61
+29788,China Bank #26
+29814,Spain Bank #56
+29944,China Bank #68
+29992,China Bank #71
+30380,China Bank #75
+30416,China Bank #52
+30465,China Bank #119
+30474,China Bank #162
+30850,Italy Bank #1481
+31144,Netherlands Bank #1414
+31149,France Bank #202
+31596,Dawn Community Bank
+31653,Savings Bank of Topeka
+31720,Germany Bank #323
+31809,Belgium Bank #708
+31820,Italy Bank #441
+31961,Spain Bank #2058
+32297,First Bank of Helena
+32317,France Bank #348
+32405,Italy Bank #2133
+32464,Bank of Cleveland
+32564,Mexico Bank #13
+32738,Desert Credit Union
+32814,Sunrise Federal Bank
+33245,France Bank #1550
+33389,First Bank of Columbus
+33456,Savings Bank of Boston
+33727,National Bank of Columbus
+33739,Acme Trust Bank
+33759,Mexico Bank #31
+33873,Greece Bank #519
+33884,Mexico Bank #141
+34183,Savings Bank of Detroit
+34506,Mexico Bank #45
+34876,Mexico Bank #395
+35303,China Bank #49
+35520,France Bank #729
+35621,China Bank #1
+35636,China Bank #94
+35670,Savings Bank of Billings
+35852,Savings Bank of Topeka
+36056,National Bank of Arkadelphia
+36121,The Pine Federal Bank
+36426,France Bank #2497
+36445,China Bank #512
+36557,China Bank #100
+36932,Bank of Miami
+36991,Italy Bank #2198
+37058,Germany Bank #2258
+37964,First Bank of Boston
+38315,Brook Bank
+38478,Switzerland Bank #22
+39198,Lithuania Bank #1764
+39279,Plateau Thrift
+39556,Switzerland Bank #3
+39678,Switzerland Bank #112
+39721,Switzerland Bank #39
+39775,Switzerland Bank #32
+40187,First Bank of Lincoln
+40404,Switzerland Bank #48
+40653,Switzerland Bank #43
+40836,Switzerland Bank #17
+40905,Switzerland Bank #41
+40933,National Bank of Augusta
+41215,France Bank #372
+41407,Switzerland Bank #50
+41638,Switzerland Bank #33
+41745,Switzerland Bank #147
+41837,China Bank #596
+42640,Switzerland Bank #702
+43049,Israel Bank #42
+43460,Israel Bank #14
+43462,Israel Bank #9
+43735,Israel Bank #24
+43818,Israel Bank #32
+43849,Israel Bank #21
+43923,Italy Bank #321
+44345,Bank of Phoenix
+44351,National Bank of Topeka
+44451,Israel Bank #33
+44565,Israel Bank #251
+44797,The Pine Bancorp
+44866,Israel Bank #31
+45000,Israel Bank #48
+45601,Israel Bank #236
+46042,Israel Bank #483
+46063,Fieldstone Community Bank
+46241,France Bank #857
+46616,Israel Bank #102
+46906,Israel Bank #46
+47248,Israel Bank #65
+47837,Spain Bank #795
+48211,Saudi Arabia Bank #7
+48308,Saudi Arabia Bank #18
+48309,Saudi Arabia Bank #24
+48526,Saudi Arabia Bank #15
+48795,Saudi Arabia Bank #21
+48910,Saudi Arabia Bank #8
+49089,Germany Bank #389
+49142,First Bank of Fort Wayne
+49365,Saudi Arabia Bank #25
+49508,Saudi Arabia Bank #28
+49659,Germany Bank #2740
+49750,Mountain Federal Bank
+49871,France Bank #613
+49968,Spain Bank #2771
+50202,Saudi Arabia Bank #76
+50428,Hearthstone Cooperative Bank
+50528,Saudi Arabia Bank #37
+51889,National Bank of Augusta
+53160,First Bank of Cleveland
+53744,Crytpo Bank #7
+54219,Crytpo Bank #28
+54879,Crytpo Bank #108
+55653,Crytpo Bank #104
+56018,Crytpo Bank #338
+56045,Crytpo Bank #93
+110603,Bank of Providence
+110836,National Bank of Huron
+111121,Italy Bank #1127
+111141,Greece Bank #570
+111312,Japan Bank #51
+111326,Netherlands Bank #29
+111425,National Bank of Tampa
+111433,National Bank of Danbury
+111443,Hearthstone Credit Union
+111491,Oasis Bank
+111631,Savings Bank of Pittsburgh
+111764,Golden Credit Union
+111812,Japan Bank #59
+111904,Japan Bank #57
+111974,Japan Bank #507
+112064,India Bank #26
+112078,China Bank #76
+112212,France Bank #69
+112354,Netherlands Bank #971
+112497,India Bank #6
+112637,India Bank #34
+112733,India Bank #11
+112931,India Bank #27
+112989,India Bank #7
+113060,Italy Bank #262
+113090,India Bank #29
+113304,India Bank #16
+113523,India Bank #55
+113685,Spruce Federal Bank
+113744,Savings Bank of Dallas
+113779,First Bank of Arkadelphia
+113798,Capital Bancorp
+113935,Italy Bank #215
+114202,India Bank #61
+114674,Flagstone Savings Bank
+115159,First Bank of Billings
+115249,Savings Bank of Portland
+115359,Oak Cooperative Bank
+115363,Plandor Bank
+115415,France Bank #409
+115642,India Bank #606
+115656,Greece Bank #1330
+115700,National Bank of Laramie
+115803,India Bank #399
+115915,Flagstone Community Bank
+115976,Germany Bank #1251
+116214,Heath Thrift
+116425,Russia Bank #15
+116715,First Bank of New Orleans
+116781,Russia Bank #12
+116843,Russia Bank #28
+116904,Russia Bank #30
+117070,Russia Bank #32
+117143,Russia Bank #36
+117299,Oasis Community Bank
+117304,Russia Bank #31
+117435,Russia Bank #14
+117453,First Bank of Huron
+117660,France Bank #351
+117698,France Bank #1181
+117907,France Bank #63
+118190,Russia Bank #44
+118202,Russia Bank #22
+118453,Savings Bank of the North
+119742,Russia Bank #55
+119880,Greece Bank #180
+120193,China Bank #33
+120292,UK Bank #35
+120438,Oak Bancorp
+120511,France Bank #373
+120519,Italy Bank #776
+120691,France Bank #477
+120709,Ireland Bank #274
+120766,Bank of Huron
+121303,Savings Bank of Phoenix
+121358,National Bank of Huron
+121453,National Bank of Watertown
+121580,UK Bank #36
+121698,Bank of Hartford
+121987,UK Bank #13
+122047,UK Bank #42
+122055,Canada Bank #24
+122080,Bank of Lacrosse
+122086,National Bank of Cleveland
+122094,Portugal Bank #990
+122151,Savings Bank of Laramie
+122332,UK Bank #61
+122342,France Bank #30
+122352,Netherlands Bank #1680
+122405,UK Bank #6
+122545,UK Bank #59
+123102,Bank of Fort Wayne
+123288,First Bank of Indianapolis
+123382,UK Bank #57
+123390,Fieldstone Cooperative Bank
+123612,UK Bank #184
+123773,Savings Bank of Lacrosse
+123997,National Bank of Billings
+124261,Croatia Bank #34
+124284,Bank of Fairfield
+124290,Savings Bank of Columbus
+124331,First Bank of Miami
+124368,Greece Bank #452
+124371,France Bank #454
+125164,Ireland Bank #324
+125305,Canada Bank #5
+125575,Canada Bank #42
+125607,Canada Bank #35
+125633,Canada Bank #19
+125645,Canada Bank #37
+125811,Canada Bank #48
+125906,National Bank of Miami
+126094,Canada Bank #55
+126107,Canada Bank #121
+126190,Canada Bank #56
+126191,Canada Bank #47
+126200,Canada Bank #59
+126426,First Bank of Omaha
+126783,First Bank of Philadelphia
+126802,Canada Bank #95
+126956,Canada Bank #421
+126984,Canada Bank #108
+127593,Australia Bank #18
+127760,Brook Community Bank
+127999,Australia Bank #32
+128557,Australia Bank #84
+128558,Australia Bank #51
+128590,Australia Bank #83
+128684,National Bank of Lacrosse
+128727,Australia Bank #50
+128853,China Bank #147
+128960,Australia Bank #314
+129000,France Bank #1368
+129076,Italy Bank #273
+129470,Brownstone Federal Bank
+130107,UK Bank #451
+130169,Bank of Miami
+130219,Golden Credit Union
+130342,Future Cooperative Bank
+130449,First Bank of the West
+130596,Savings Bank of Harrisburg
+130864,Desert Federal Bank
+130902,Italy Bank #1969
+131086,Mexico Bank #18
+131167,Austria Bank #1979
+131326,First Bank of Laramie
+131466,Estonia Bank #2013
+131808,China Bank #31
+131928,China Bank #150
+132306,First Bank of Portland
+132499,Savings Bank of Montpelier
+132523,Savings Bank of Madison
+132722,Bank of Portsmouth
+132923,Bank of Los Angeles
+133132,Japan Bank #549
+133540,Germany Bank #210
+133590,Mexico Bank #43
+134091,Mexico Bank #37
+134117,Mexico Bank #251
+134132,Italy Bank #2187
+134140,Bank of the South
+134920,Brazil Bank #11
+135010,Brazil Bank #13
+135034,Brazil Bank #24
+135104,Brazil Bank #15
+135155,Brazil Bank #19
+135290,First Bank of Plattsburg
+135403,National Bank of Houston
+135981,National Bank of Harrisburg
+136301,First Bank of Dallas
+136353,Brazil Bank #22
+136804,China Bank #57
+136823,Savings Bank of Butte
+137024,Dawn Credit Union
+137218,Switzerland Bank #20
+137357,First Bank of Miami
+137897,Austria Bank #182
+138010,Germany Bank #1369
+138101,Bank of Billings
+138105,The Pine Federal Bank
+138167,Savings Bank of Plattsburg
+138335,Switzerland Bank #31
+138395,Switzerland Bank #5
+138832,Germany Bank #908
+139216,Portugal Bank #1692
+139298,Switzerland Bank #21
+139342,Switzerland Bank #51
+139793,Switzerland Bank #170
+139819,Switzerland Bank #216
+139828,Switzerland Bank #35
+140020,Savings Bank of Watertown
+140304,Switzerland Bank #284
+140561,National Bank of Huron
+140754,Switzerland Bank #46
+141166,Switzerland Bank #171
+141312,Switzerland Bank #34
+141486,Switzerland Bank #24
+141690,National Bank of Fairfield
+142023,Switzerland Bank #417
+142264,Switzerland Bank #52
+142836,Israel Bank #37
+142950,Israel Bank #11
+143242,Israel Bank #19
+143430,Israel Bank #51
+143493,Israel Bank #22
+143496,Israel Bank #36
+143508,Bank of the Valley
+143598,Israel Bank #16
+144225,Israel Bank #253
+144639,Israel Bank #10
+144669,Israel Bank #34
+144735,Israel Bank #38
+144831,Israel Bank #45
+145200,National Bank of New York
+145386,Savings Bank of Philadelphia
+146265,Savings Bank of Detroit
+147241,First Bank of the Valley
+147497,Baltech Bank
+148016,Saudi Arabia Bank #14
+148348,Saudi Arabia Bank #12
+148350,Saudi Arabia Bank #10
+148389,Saudi Arabia Bank #22
+148543,National Bank of New York
+148586,Saudi Arabia Bank #36
+148785,Saudi Arabia Bank #32
+148894,UK Bank #464
+149012,National Bank of Augusta
+149345,Saudi Arabia Bank #26
+150240,Saudi Arabia Bank #68
+152416,Crytpo Bank #8
+152627,Crytpo Bank #14
+153502,Crytpo Bank #23
+153827,Crytpo Bank #22
+154043,Crytpo Bank #32
+154653,Crytpo Bank #44
+154887,Crytpo Bank #17
+210185,Japan Bank #40
+210261,Japan Bank #44
+210292,Japan Bank #37
+210319,Japan Bank #45
+210404,Plandor Trust Bank
+210431,Spain Bank #219
+210575,Germany Bank #322
+210617,France Bank #111
+210690,Japan Bank #50
+210829,Slovakia Bank #442
+210972,Japan Bank #38
+210997,Japan Bank #179
+211050,Bank of Laramie
+211075,Spruce Trust Bank
+211164,Spain Bank #758
+211212,First Bank of Omaha
+212032,Japan Bank #336
+212156,Japan Bank #60
+212204,Japan Bank #67
+212789,India Bank #69
+212818,India Bank #30
+213005,India Bank #28
+213137,Belgium Bank #1228
+213580,Savings Bank of Montpelier
+213737,India Bank #15
+213952,Savings Bank of Houston
+214050,India Bank #76
+214100,France Bank #984
+214308,India Bank #12
+214529,India Bank #53
+214609,National Bank of Providence
+214615,Savings Bank of Bridgeport
+214621,Savings Bank of Augusta
+214749,India Bank #43
+215064,National Bank of Fairfield
+215186,India Bank #298
+215242,Portugal Bank #328
+215266,National Bank of Indianapolis
+215687,National Bank of Boston
+215803,Italy Bank #1347
+215841,First Bank of Pittsburgh
+215897,Heath Credit Union
+216343,India Bank #680
+216645,Golden Thrift
+217096,Russia Bank #19
+217125,Russia Bank #38
+217496,Russia Bank #52
+217680,Acme Cooperative Bank
+217824,Russia Bank #39
+217950,Germany Bank #630
+217959,Lithuania Bank #1042
+218050,Netherlands Bank #91
+218267,Germany Bank #719
+218346,Greece Bank #616
+218438,Oasis Bank
+218472,First Bank of Houston
+218755,France Bank #424
+218783,Russia Bank #43
+218885,Savings Bank of Fort Wayne
+218897,Italy Bank #1462
+218989,China Bank #254
+219077,Spain Bank #461
+219143,Russia Bank #35
+219184,National Bank of New Orleans
+219194,China Bank #60
+219444,Italy Bank #479
+219449,Spain Bank #309
+219562,Russia Bank #54
+219805,Austria Bank #94
+219860,Hilltop Credit Union
+219969,Bank of Billings
+220271,Plateau Community Bank
+220504,UK Bank #20
+220541,UK Bank #31
+220572,UK Bank #19
+220967,France Bank #1466
+221032,France Bank #520
+221198,Spain Bank #363
+221279,Germany Bank #388
+221282,Savings Bank of the East
+221332,Regents Credit Union
+221374,National Bank of Fort Wayne
+221527,Savings Bank of Albany
+221731,National Bank of Danbury
+221765,UK Bank #17
+221868,Savings Bank of Huron
+221891,Savings Bank of Los Angeles
+222103,Netherlands Bank #683
+222268,UK Bank #1
+222363,Sappo Bancorp
+222664,First Bank of Topeka
+222697,UK Bank #52
+222819,UK Bank #37
+222858,UK Bank #49
+222965,China Bank #358
+223026,France Bank #833
+223041,First Bank of Fort Wayne
+223233,First Bank of Augusta
+223240,Germany Bank #257
+223635,Savings Bank of the Valley
+223641,Netherlands Bank #1671
+223645,National Bank of Seattle
+223908,Lithuania Bank #590
+224466,First Bank of Omaha
+224555,Spain Bank #439
+224866,National Bank of Lincoln
+225156,First Bank of Seattle
+225215,Canada Bank #4
+225454,Canada Bank #44
+225589,Netherlands Bank #117
+225734,Canada Bank #62
+226041,Bank of Danbury
+226331,Sea Bancorp
+226350,France Bank #235
+226391,Canada Bank #60
+226548,Canada Bank #53
+226554,Canada Bank #6
+226657,Brownstone Credit Union
+226925,National Bank of Montpelier
+226951,National Bank of Seattle
+227080,Germany Bank #93
+227471,Canada Bank #323
+227513,Brownstone Credit Union
+227786,First Bank of Bridgeport
+227859,Capital Community Bank
+228009,Australia Bank #22
+228054,Australia Bank #23
+228101,Australia Bank #17
+228321,Capital Trust Bank
+228540,First Bank of Miami
+228587,Australia Bank #21
+228597,Bank of the South
+228921,First Bank of the West
+229089,Savings Bank of Lincoln
+229122,Australia Bank #25
+229220,Germany Bank #139
+229558,Willows Savings Bank
+229620,France Bank #1875
+230230,China Bank #58
+230257,Italy Bank #50
+231004,National Bank of Indianapolis
+231212,Netherlands Bank #500
+231490,Mountain Community Bank
+231706,Bank of Omaha
+231744,Mexico Bank #15
+231786,First Bank of Portland
+232154,Germany Bank #1621
+232259,Germany Bank #1088
+232304,China Bank #43
+232335,Finland Bank #1691
+232391,Slovenia Bank #460
+232447,China Bank #85
+232583,Bank of Cleveland
+233168,First Bank of Houston
+234032,France Bank #638
+234222,Germany Bank #118
+234331,Mexico Bank #33
+234335,France Bank #563
+234395,Mexico Bank #30
+235308,China Bank #36
+235440,Bank of Albany
+235509,Brazil Bank #16
+235551,Brazil Bank #12
+235580,Brazil Bank #30
+235874,Brazil Bank #20
+235878,National Bank of Newport
+235986,Savings Bank of Harrisburg
+236046,Savings Bank of Miami
+236268,National Bank of the Valley
+236346,Hilltop Savings Bank
+236418,Savings Bank of Billings
+237337,Austria Bank #298
+237354,Bank of Augusta
+237636,National Bank of Sacramento
+237730,Capital Savings Bank
+238190,Switzerland Bank #28
+238280,Portugal Bank #2012
+238286,Greece Bank #789
+238744,Savings Bank of Los Angeles
+238845,Switzerland Bank #0
+239173,Savings Bank of Phoenix
+239212,Bank of Cleveland
+239453,Switzerland Bank #29
+239604,Switzerland Bank #16
+239692,Switzerland Bank #25
+240229,Switzerland Bank #1
+240243,Switzerland Bank #27
+240304,Switzerland Bank #65
+240707,First Bank of Detroit
+240774,Switzerland Bank #44
+240915,China Bank #550
+240971,Switzerland Bank #184
+241121,Switzerland Bank #53
+241485,Bank of Portsmouth
+241636,Switzerland Bank #45
+241686,National Bank of the Valley
+241775,France Bank #2421
+241869,Switzerland Bank #80
+241901,Switzerland Bank #54
+242962,Switzerland Bank #61
+243101,Switzerland Bank #272
+243157,Switzerland Bank #703
+243254,Savings Bank of the South
+243445,Portugal Bank #495
+243614,Israel Bank #8
+243805,The Pine Thrift
+243837,Germany Bank #2484
+243897,Israel Bank #18
+243947,Israel Bank #13
+244187,Israel Bank #53
+244192,Israel Bank #15
+244380,Italy Bank #652
+244381,Netherlands Bank #679
+244490,Bank of Milford
+244818,Israel Bank #206
+245090,Israel Bank #17
+245093,Israel Bank #83
+245310,National Bank of Watertown
+245328,Israel Bank #197
+245441,Israel Bank #40
+245558,Israel Bank #130
+245580,China Bank #628
+245748,Israel Bank #35
+246789,France Bank #858
+246894,Italy Bank #577
+247207,Israel Bank #43
+247898,City National Trust Bank
+248047,Savings Bank of Montpelier
+248571,Portugal Bank #1809
+248734,City National Cooperative Bank
+248783,Desert Cooperative Bank
+248857,Saudi Arabia Bank #20
+248941,Italy Bank #1792
+249118,Saudi Arabia Bank #19
+249176,Saudi Arabia Bank #16
+249407,Hearthstone Community Bank
+250068,Saudi Arabia Bank #38
+250188,Saudi Arabia Bank #35
+250262,Greece Bank #2767
+250350,Italy Bank #2711
+250508,Sappo Trust Bank
+251027,Spain Bank #2297
+251123,Saudi Arabia Bank #29
+251369,Spain Bank #2828
+251487,National Bank of Huron
+254242,Crytpo Bank #27
+254355,Crytpo Bank #18
+254565,Crytpo Bank #21
+254910,Crytpo Bank #0
+254958,Crytpo Bank #47
+255063,Crytpo Bank #11
+255772,Crytpo Bank #128
+310704,Japan Bank #282
+311051,Japan Bank #7
+311227,Japan Bank #419
+311380,Japan Bank #360
+311869,Japan Bank #445
+312002,Japan Bank #476
+318403,Russia Bank #652
+318566,Russia Bank #369
+320508,UK Bank #132
+320517,UK Bank #99
+321639,UK Bank #128
+321707,UK Bank #629
+322191,Canada Bank #0
+324788,UK Bank #668
+325562,Canada Bank #162
+325821,Brazil Bank #307
+325899,Canada Bank #448
+328192,Australia Bank #147
+329352,UK Bank #600
+331864,China Bank #611
+334335,Mexico Bank #9
+335533,Brazil Bank #123
+336151,Saudi Arabia Bank #284
+336771,Brazil Bank #145
+337883,Switzerland Bank #174
+339303,Switzerland Bank #583
+339598,Switzerland Bank #819
+343587,Israel Bank #159
+347848,Israel Bank #778
+348310,Saudi Arabia Bank #63
+348872,Saudi Arabia Bank #139

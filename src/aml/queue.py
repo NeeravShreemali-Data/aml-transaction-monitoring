@@ -42,14 +42,18 @@ def main() -> None:
                     [(r.code, r.name, r.rationale, r.baseline, chosen.get(r.code)) for r in R.RULES])
     con.execute("CREATE INDEX ix_scores ON int_risk_scores (acct, txn_date)")
     con.commit()
-    con.executescript((SQL_DIR / "05_alerts.sql").read_text())
-    con.commit()
+    for name in ("05_alerts.sql", "06_agent_views.sql"):
+        con.executescript((SQL_DIR / name).read_text())
+        con.commit()
 
     pbi = OUT_DIR / "powerbi"
     pbi.mkdir(exist_ok=True)
     pd.read_sql("SELECT * FROM fct_alerts ORDER BY txn_date, daily_rank", con).to_csv(
         pbi / "fct_alerts.csv", index=False)
     pd.read_sql("SELECT * FROM dim_rule", con).to_csv(pbi / "dim_rule.csv", index=False)
+    pd.read_sql("""SELECT DISTINCT a.bank_id, a.bank_name FROM stg_accounts a
+                   WHERE a.bank_id IN (SELECT bank_id FROM fct_alerts) ORDER BY a.bank_id""",
+                con).to_csv(pbi / "dim_bank.csv", index=False)
     pd.read_sql("""SELECT txn_date, COUNT(*) AS account_days, SUM(is_laundering_day) AS laundering_account_days
                    FROM fct_rule_features WHERE txn_date BETWEEN '2022-09-06' AND '2022-09-10'
                    GROUP BY txn_date""", con).to_csv(pbi / "daily_totals.csv", index=False)

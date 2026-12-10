@@ -1,0 +1,8 @@
+# Tested with Python 3.13 and these versions
+pandas>=3.0
+numpy>=2.5
+scikit-learn>=1.9
+matplotlib>=3.11
+pytest>=9.1
+mcp>=2.3
+anyio>=4.15
