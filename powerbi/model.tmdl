@@ -1,0 +1,402 @@
+createOrReplace
+
+	table fct_alerts
+		/// Account-days ranked inside the daily capacity by the risk score
+		measure 'Model Queue Alerts' = CALCULATE ( COUNTROWS ( fct_alerts ), fct_alerts[in_model_queue] = 1 )
+			formatString: #,0
+
+		/// Account-days flagged by at least one operating rule
+		measure 'Rule Alerts' = CALCULATE ( COUNTROWS ( fct_alerts ), fct_alerts[any_rule_hit] = 1 )
+			formatString: #,0
+
+		/// Number of days with alerts
+		measure 'Alert Days' = DISTINCTCOUNT ( fct_alerts[txn_date] )
+			formatString: #,0
+
+		/// Average daily alerts in the model queue
+		measure 'Model Queue Alerts per Day' = DIVIDE ( [Model Queue Alerts], [Alert Days] )
+			formatString: #,0
+
+		/// Average daily rule alerts
+		measure 'Rule Alerts per Day' = DIVIDE ( [Rule Alerts], [Alert Days] )
+			formatString: #,0
+
+		/// Model queue alerts where the account sent or received laundering that day
+		measure 'Model Queue Confirmed' = CALCULATE ( COUNTROWS ( fct_alerts ), fct_alerts[in_model_queue] = 1, fct_alerts[is_laundering_day] = 1 )
+			formatString: #,0
+
+		/// Rule alerts where the account sent or received laundering that day
+		measure 'Rule Confirmed' = CALCULATE ( COUNTROWS ( fct_alerts ), fct_alerts[any_rule_hit] = 1, fct_alerts[is_laundering_day] = 1 )
+			formatString: #,0
+
+		/// Share of model queue alerts that are laundering
+		measure 'Model Queue Precision' = DIVIDE ( [Model Queue Confirmed], [Model Queue Alerts] )
+			formatString: 0.0%
+
+		/// Share of rule alerts that are laundering
+		measure 'Rule Precision' = DIVIDE ( [Rule Confirmed], [Rule Alerts] )
+			formatString: 0.0%
+
+		/// All account-days with laundering, all banks
+		measure 'Laundering Account-Days' = SUM ( daily_totals[laundering_account_days] )
+			formatString: #,0
+
+		/// Share of laundering account-days caught by the model queue
+		measure 'Model Queue Recall' = DIVIDE ( [Model Queue Confirmed], [Laundering Account-Days] )
+			formatString: 0.0%
+
+		column acct
+			dataType: string
+			summarizeBy: none
+			sourceColumn: acct
+
+		column bank_id
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: bank_id
+
+		column txn_date
+			dataType: dateTime
+			formatString: yyyy-mm-dd
+			summarizeBy: none
+			sourceColumn: txn_date
+
+		column risk_score
+			dataType: double
+			summarizeBy: none
+			sourceColumn: risk_score
+
+		column daily_rank
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: daily_rank
+
+		column in_model_queue
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: in_model_queue
+
+		column hit_r1_structuring
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: hit_r1_structuring
+
+		column hit_r2_fan_out
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: hit_r2_fan_out
+
+		column hit_r3_fan_in
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: hit_r3_fan_in
+
+		column hit_r4_pass_through
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: hit_r4_pass_through
+
+		column hit_r5_return_flow
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: hit_r5_return_flow
+
+		column hit_r6_convert_then_pay
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: hit_r6_convert_then_pay
+
+		column any_rule_hit
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: any_rule_hit
+
+		column n_out
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: n_out
+
+		column out_usd
+			dataType: double
+			summarizeBy: none
+			sourceColumn: out_usd
+
+		column n_receivers
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: n_receivers
+
+		column n_in
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: n_in
+
+		column in_usd
+			dataType: double
+			summarizeBy: none
+			sourceColumn: in_usd
+
+		column n_senders
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: n_senders
+
+		column n_self_fx
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: n_self_fx
+
+		column n_return_counterparties
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: n_return_counterparties
+
+		column max_near_8k
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: max_near_8k
+
+		column is_laundering_day
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: is_laundering_day
+
+		partition fct_alerts = m
+			mode: import
+			source =
+					let
+						Source = Csv.Document(File.Contents("C:\aml-powerbi\fct_alerts.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+						Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+						Typed = Table.TransformColumnTypes(Promoted, {{"acct", type text}, {"bank_id", Int64.Type}, {"txn_date", type date}, {"risk_score", type number}, {"daily_rank", Int64.Type}, {"in_model_queue", Int64.Type}, {"hit_r1_structuring", Int64.Type}, {"hit_r2_fan_out", Int64.Type}, {"hit_r3_fan_in", Int64.Type}, {"hit_r4_pass_through", Int64.Type}, {"hit_r5_return_flow", Int64.Type}, {"hit_r6_convert_then_pay", Int64.Type}, {"any_rule_hit", Int64.Type}, {"n_out", Int64.Type}, {"out_usd", type number}, {"n_receivers", Int64.Type}, {"n_in", Int64.Type}, {"in_usd", type number}, {"n_senders", Int64.Type}, {"n_self_fx", Int64.Type}, {"n_return_counterparties", Int64.Type}, {"max_near_8k", Int64.Type}, {"is_laundering_day", Int64.Type}}, "en-US")
+					in
+						Typed
+
+	table dim_rule
+		column rule_code
+			dataType: string
+			summarizeBy: none
+			sourceColumn: rule_code
+
+		column rule_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: rule_name
+
+		column rationale
+			dataType: string
+			summarizeBy: none
+			sourceColumn: rationale
+
+		column starting_threshold
+			dataType: double
+			summarizeBy: none
+			sourceColumn: starting_threshold
+
+		column operating_threshold
+			dataType: double
+			summarizeBy: none
+			sourceColumn: operating_threshold
+
+		partition dim_rule = m
+			mode: import
+			source =
+					let
+						Source = Csv.Document(File.Contents("C:\aml-powerbi\dim_rule.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+						Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+						Typed = Table.TransformColumnTypes(Promoted, {{"rule_code", type text}, {"rule_name", type text}, {"rationale", type text}, {"starting_threshold", type number}, {"operating_threshold", type number}}, "en-US")
+					in
+						Typed
+
+	table dim_bank
+		column bank_id
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: bank_id
+
+		column bank_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: bank_name
+
+		partition dim_bank = m
+			mode: import
+			source =
+					let
+						Source = Csv.Document(File.Contents("C:\aml-powerbi\dim_bank.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+						Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+						Typed = Table.TransformColumnTypes(Promoted, {{"bank_id", Int64.Type}, {"bank_name", type text}}, "en-US")
+					in
+						Typed
+
+	table daily_totals
+		column txn_date
+			dataType: dateTime
+			formatString: yyyy-mm-dd
+			summarizeBy: none
+			sourceColumn: txn_date
+
+		column account_days
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: account_days
+
+		column laundering_account_days
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: laundering_account_days
+
+		partition daily_totals = m
+			mode: import
+			source =
+					let
+						Source = Csv.Document(File.Contents("C:\aml-powerbi\daily_totals.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+						Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+						Typed = Table.TransformColumnTypes(Promoted, {{"txn_date", type date}, {"account_days", Int64.Type}, {"laundering_account_days", Int64.Type}}, "en-US")
+					in
+						Typed
+
+	table capacity_comparison
+		column method
+			dataType: string
+			summarizeBy: none
+			sourceColumn: method
+
+		column capacity_per_day
+			dataType: double
+			summarizeBy: none
+			sourceColumn: capacity_per_day
+
+		column alerts
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: alerts
+
+		column alerts_per_day
+			dataType: double
+			summarizeBy: none
+			sourceColumn: alerts_per_day
+
+		column true_positives
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: true_positives
+
+		column precision
+			dataType: double
+			summarizeBy: none
+			sourceColumn: precision
+
+		column recall
+			dataType: double
+			summarizeBy: none
+			sourceColumn: recall
+
+		column txn_coverage
+			dataType: double
+			summarizeBy: none
+			sourceColumn: txn_coverage
+
+		partition capacity_comparison = m
+			mode: import
+			source =
+					let
+						Source = Csv.Document(File.Contents("C:\aml-powerbi\capacity_comparison.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+						Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+						Typed = Table.TransformColumnTypes(Promoted, {{"method", type text}, {"capacity_per_day", type number}, {"alerts", Int64.Type}, {"alerts_per_day", type number}, {"true_positives", Int64.Type}, {"precision", type number}, {"recall", type number}, {"txn_coverage", type number}}, "en-US")
+					in
+						Typed
+
+	table rule_grid_test
+		column rule
+			dataType: string
+			summarizeBy: none
+			sourceColumn: rule
+
+		column threshold
+			dataType: double
+			summarizeBy: none
+			sourceColumn: threshold
+
+		column alerts
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: alerts
+
+		column alerts_per_day
+			dataType: double
+			summarizeBy: none
+			sourceColumn: alerts_per_day
+
+		column true_positives
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: true_positives
+
+		column precision
+			dataType: double
+			summarizeBy: none
+			sourceColumn: precision
+
+		column recall
+			dataType: double
+			summarizeBy: none
+			sourceColumn: recall
+
+		partition rule_grid_test = m
+			mode: import
+			source =
+					let
+						Source = Csv.Document(File.Contents("C:\aml-powerbi\rule_grid_test.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+						Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+						Typed = Table.TransformColumnTypes(Promoted, {{"rule", type text}, {"threshold", type number}, {"alerts", Int64.Type}, {"alerts_per_day", type number}, {"true_positives", Int64.Type}, {"precision", type number}, {"recall", type number}}, "en-US")
+					in
+						Typed
+
+	table dim_date
+		column Date
+			dataType: dateTime
+			formatString: yyyy-mm-dd
+			isNameInferred
+			sourceColumn: [Date]
+
+		partition dim_date = calculated
+			mode: import
+			source = CALENDAR ( DATE ( 2022, 9, 6 ), DATE ( 2022, 9, 10 ) )
+
+	table dim_user_bank
+		isHidden
+		column user_email
+			dataType: string
+			isNameInferred
+			sourceColumn: [user_email]
+
+		column bank_id
+			dataType: int64
+			isNameInferred
+			sourceColumn: [bank_id]
+			summarizeBy: none
+
+		partition dim_user_bank = calculated
+			mode: import
+			source = DATATABLE ( "user_email", STRING, "bank_id", INTEGER, { { "investigator.a@example.com", 70 }, { "investigator.b@example.com", 1 } } )
+
+	relationship rel_alerts_date
+		fromColumn: fct_alerts.txn_date
+		toColumn: dim_date.Date
+
+	relationship rel_totals_date
+		fromColumn: daily_totals.txn_date
+		toColumn: dim_date.Date
+
+	relationship rel_alerts_bank
+		fromColumn: fct_alerts.bank_id
+		toColumn: dim_bank.bank_id
+
+	role Investigator
+		modelPermission: read
+
+		tablePermission dim_bank = dim_bank[bank_id] IN CALCULATETABLE ( VALUES ( dim_user_bank[bank_id] ), dim_user_bank[user_email] = USERPRINCIPALNAME () )
+
+	role 'AML Management'
+		modelPermission: read

@@ -8,6 +8,8 @@ drafted, how the work was checked, and what was changed after review.
 - SQL for the staging, account-day, cash-window, rule-feature and alert layers.
 - Python for the build, the rule search, the models, the charts and the AI agent.
 - Tests and documents.
+- The Power BI model as a TMDL script; the assistant also built the report pages in Power BI
+  Desktop on my laptop through screen control.
 
 ## How the work was checked
 
@@ -20,6 +22,8 @@ drafted, how the work was checked, and what was changed after review.
   rules flag.
 - **Every figure in the documents** was read against the output files.
 - **Every chart** was rendered and looked at before use.
+- **Power BI cards** were compared with the expected values in `docs/07_powerbi_spec.md`
+  after refresh (all five matched).
 
 ## Problems found and fixed during review
 
@@ -37,6 +41,6 @@ drafted, how the work was checked, and what was changed after review.
 
 ## What a person must still do
 
-- Build the Power BI file from `docs/07_powerbi_spec.md` and check the expected values.
+- Finish the Power BI items listed under "Not built yet" in `docs/07_powerbi_spec.md`.
 - Run the agent evaluation with a live model and add the results to `docs/09_agent_card.md`.
 - Be able to explain every query and figure without notes.

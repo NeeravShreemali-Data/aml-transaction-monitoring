@@ -36,6 +36,8 @@ Measured on 6-10 September 2022. Tuning and training used only 1-5 September.
 
 The decision memo is in [docs/05_decision_memo.md](docs/05_decision_memo.md).
 
+![Power BI alert queue page](images/powerbi/01_alert_queue.png)
+
 ![Rule trade-offs](images/rule_tradeoffs.png)
 
 ![Laundering reached by pattern](images/typology_coverage.png)
@@ -53,7 +55,7 @@ laundering that is not in the pattern file (47% against 39%).
 | Rule tuning | Searches every combination of thresholds for the one that catches the most laundering within capacity; structuring always stays on | `rules.select_rules` |
 | Risk score | Gradient boosting on 15 behaviour features, compared with logistic regression and with two other feature sets | `src/aml/model.py` |
 | Alert table | The rules and the score in SQL, for the investigation team and Power BI | `sql/05_alerts.sql`, `src/aml/queue.py` |
-| Power BI | Specification with DAX measures, expected values and row-level security by bank | `docs/07_powerbi_spec.md` |
+| Power BI | Three-page report built from a TMDL model: DAX measures checked against expected values, row-level security roles by bank | `powerbi/`, `docs/07_powerbi_spec.md` |
 | AI case assistant | A tool-using agent, an MCP server, a number checker and a gold-set evaluation | `src/aml/agent/` |
 
 ## The AI case assistant
@@ -109,6 +111,7 @@ data/seeds/     exchange rates implied by the data
 data/guidance/  FINTRAC indicator summaries with source links
 evals/          gold set for the agent
 outputs/        results tables and Power BI CSVs
+powerbi/        Power BI report (.pbix) and its model as a TMDL script
 ```
 
 ## Limits

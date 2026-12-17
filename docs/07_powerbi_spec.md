@@ -1,7 +1,9 @@
 # Power BI specification
 
-The Power BI file is built in Power BI Desktop from this specification and the CSVs in
-`outputs/powerbi/`. Screenshots go in `images/powerbi/` once it is built.
+The report is built: `powerbi/aml_transaction_monitoring.pbix`, with the model in
+`powerbi/model.tmdl` and screenshots in `images/powerbi/`. The sections below are the
+specification it was built from; [Built report](#built-report) at the end says what the file
+contains and what is still to do.
 
 ## Tables
 
@@ -117,3 +119,37 @@ So that Copilot or a Fabric data agent answers questions from this model correct
 
 Whether Copilot can be demonstrated depends on the Fabric capacity available; the preparation is
 documented either way.
+
+## Built report
+
+The model was created by pasting `powerbi/model.tmdl` into TMDL view in Power BI Desktop (it
+defines every table, relationship, measure and both roles), then refreshing. The report pages
+were then built by hand.
+
+**To open it on another computer:** copy the six CSVs (`outputs/powerbi/fct_alerts.csv`,
+`dim_rule.csv`, `dim_bank.csv`, `daily_totals.csv`, plus `outputs/capacity_comparison.csv` and
+`outputs/rule_grid_test.csv`) into `C:\aml-powerbi\`, or change the paths in Power Query,
+then refresh.
+
+**Checked after refresh:** fct_alerts has 4,225 rows and capacity_comparison 29. With no
+filters, the cards show Model Queue Alerts 2,500, Model Queue Precision 33.6%, Model Queue Recall
+21.2%, Rule Alerts 2,394 and Rule Precision 9.9%, matching the expected values above.
+
+| Page | What it shows |
+| --- | --- |
+| Alert Queue | Five KPI cards, a date slicer, and the model queue (visual filter `in_model_queue = 1`) sorted by risk score |
+| Capacity Comparison | Precision by daily capacity for each method in `capacity_comparison` |
+| Rule Thresholds | `rule_grid_test`: every rule setting with alerts per day, confirmed alerts, precision and recall |
+
+![Alert queue](../images/powerbi/01_alert_queue.png)
+
+![Capacity comparison](../images/powerbi/02_capacity_comparison.png)
+
+![Rule thresholds](../images/powerbi/03_rule_thresholds.png)
+
+**Not built yet:** the model-queue/rule-alerts toggle, the bank column and drill-through page on
+the investigator page, object-level security on `is_laundering_day` (needs Tabular Editor), and
+the Copilot preparation. The security table `dim_user_bank` holds two placeholder users
+(`investigator.a@example.com`, `investigator.b@example.com`) to show how the Investigator role
+works; it has not been tested with "View as" yet.
+
