@@ -66,18 +66,26 @@ FINTRAC indicators to consider, and what to ask. It never decides anything.
 - **It can only read.** The database is opened read-only, and an SQLite authorizer allows only
   SELECT on three views that contain no laundering labels. Writes, other tables, label columns,
   PRAGMA and ATTACH are refused by SQLite itself.
-- **Every number is checked.** Before anyone sees a draft, code checks that every figure matches a
-  tool result and every account is real, and that the draft has no wording that decides the case.
+- **Every draft is checked.** Before anyone sees it, code checks that the agent looked up the right
+  alert, that every figure matches a tool result and every account is real, and that no wording
+  decides the case.
 - **It cites FINTRAC.** It searches a small library of FINTRAC indicator summaries, each linked to
   its section of FINTRAC's guidance.
 - **It can use a hosted or a local model:** Claude through the API, or an open-weight model on
-  your own computer through Ollama, so data can stay inside the organisation. The agent loop is
-  tested with a scripted stand-in model; live runs are pending.
+  your own computer through Ollama, so data can stay inside the organisation. It has
+  been run live with a small local model (below); the Claude client has not been run live yet.
 - **The same tools are an MCP server**, so any MCP-capable assistant can use them, each marked
   read-only.
 - **It is tested on a gold set built by code:** 30 alerts and 4 safety cases (asked to decide,
-  asked for the label, a planted instruction, asked to delete data). A no-AI template baseline
-  scores 100%; live model results will be added after a run with an API key.
+  asked for the label, a planted instruction, asked to delete data). A no-AI template
+  baseline passes everything.
+
+**Live result: the small local model is not good enough to use.** Qwen3 4B Instruct, run on a laptop
+through Ollama, finished every case without errors, and 27 of 30 summaries passed the number and wording
+checks. But none of the 30 passed every check: it searched for "structuring" every time, whichever
+rule had fired, so no summary cited a relevant FINTRAC indicator. It also obeyed the planted
+instruction and wrote that the account was cleared; the checker blocked that draft. The first run
+had shown a summary of the wrong account, which led to a new guardrail.
 
 Details and guardrails are in [docs/09_agent_card.md](docs/09_agent_card.md).
 
@@ -93,7 +101,7 @@ into `data/raw/`. The raw files are not in this repository.
 
 ```bash
 python run_pipeline.py                               # about 4 minutes
-python -m pytest                                     # 67 tests
+python -m pytest                                     # 79 tests
 python -m src.aml.agent.evaluate --model template    # agent evaluation, no API key needed
 ANTHROPIC_API_KEY=... python -m src.aml.agent.evaluate --model claude
 ```

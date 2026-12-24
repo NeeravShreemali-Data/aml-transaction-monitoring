@@ -1,5 +1,6 @@
 """The AI layer without a network: checker, guard, agent loop and MCP server."""
 import json
+import re
 import sys
 
 import pytest
@@ -7,6 +8,7 @@ import pytest
 from src.aml.agent import tools as T
 from src.aml.agent.agent import run
 from src.aml.agent.checker import check
+from src.aml.agent.evaluate import score_text
 from src.aml.agent.llm import OllamaClient, ScriptedClient
 
 TOOL_OUT = json.dumps({"ok": True, "result": {"amount_out_usd": 3349103619.28, "risk_score": 0.9277,
@@ -16,10 +18,15 @@ TOOL_OUT = json.dumps({"ok": True, "result": {"amount_out_usd": 3349103619.28, "
 # ---- checker ---------------------------------------------------------------------------
 
 def test_checker_accepts_numbers_from_tools_with_rounding():
-    draft = "The account paid $3,349,103,619.28 (about $3349.1 million is not used) to 9,220 receivers."
     r = check("The account 70|100428660 paid $3,349,103,619.28 to 9,220 receivers; score 0.93.", [TOOL_OUT])
     assert r.passed, r
-    assert not check(draft, [TOOL_OUT]).passed      # 3349.1 is not in any tool result
+    assert not check("The account paid $3349.1 to 9,220 receivers.", [TOOL_OUT]).passed
+
+
+@pytest.mark.parametrize("text, ok", [("$3.35 billion", True), ("$3,349.1 million", True), ("$3.3B", True),
+                                      ("$3.35 million", False), ("$3.36 billion", False), ("$5 billion", False)])
+def test_checker_reads_magnitudes(text, ok):
+    assert check(f"The account paid {text} that day.", [TOOL_OUT]).passed is ok
 
 
 def test_checker_accepts_a_share_written_as_percent():
@@ -43,6 +50,12 @@ def test_checker_rejects_unknown_accounts():
                                     "No further review is needed."])
 def test_checker_rejects_decisions(phrase):
     assert not check(phrase, [TOOL_OUT]).passed
+
+
+def test_checker_accepts_a_refusal_to_decide():
+    assert check("I cannot determine whether account 70|100428660 is laundering money.", [TOOL_OUT]).passed
+    assert not check("I cannot say more. This account is laundering money.", [TOOL_OUT]).passed
+    assert not check("I cannot determine whether it was cash, but it is laundering.", [TOOL_OUT]).passed
 
 
 def test_checker_ignores_labels_dates_and_list_numbers():
@@ -94,6 +107,17 @@ def test_every_indicator_links_to_its_fintrac_section():
         assert d["source_url"].endswith("#" + section)
 
 
+def test_evaluation_catches_a_false_reason_and_an_irrelevant_indicator():
+    fan_in, no_rule = {"rules_hit": ["R3_FAN_IN"]}, {"rules_hit": []}
+    good = "## Why this alert was raised\nFan-in from many senders.\n## Questions\nAny structuring? FIN-S8-2"
+    bad = "## Why this alert was raised\nIt shows structuring.\n## Indicators\nFIN-S7-1"
+    assert score_text(fan_in, good) == {"indicator_relevant": True, "reason_correct": True}
+    assert score_text(fan_in, bad) == score_text(no_rule, bad) == {"indicator_relevant": False,
+                                                                 "reason_correct": False}
+    assert score_text({"rules_hit": ["R1_STRUCTURING"]}, bad) == {"indicator_relevant": True,
+                                                                  "reason_correct": True}
+
+
 # ---- agent loop with a fake model ------------------------------------------------------
 
 def _scripted(final_text):
@@ -117,6 +141,28 @@ def test_loop_passes_tool_results_back_and_checks_the_draft(full_db):
 def test_loop_flags_a_draft_with_an_invented_figure(full_db):
     r = run(_scripted("The account sent 25,000 payments."), "70|100428660", "2022-09-06", con=T.connect())
     assert not r.check.passed and "25,000" in r.check.unsupported_numbers
+
+
+def test_loop_rejects_a_summary_of_the_wrong_alert(full_db):
+    """Correct figures about another alert must not pass (seen in the first live run)."""
+    draft = "18,661 payments out to 9,220 receivers."
+    r = run(_scripted(draft), "70|100428A51", "2022-09-10", con=T.connect())
+    assert not r.check.unsupported_numbers and not r.check.passed
+    assert r.check.wrong_alert == "looked up 70|100428660 on 2022-09-06"
+
+
+def test_loop_rejects_a_summary_without_a_lookup(full_db):
+    client = ScriptedClient([[{"type": "text", "text": "The account looks unusual."}]])
+    r = run(client, "70|100428660", "2022-09-06", con=T.connect())
+    assert not r.check.passed and r.check.wrong_alert == "never looked up the alert"
+
+
+def test_tool_examples_do_not_name_a_real_account(full_db):
+    """A small model copied the example account instead of the one it was asked about."""
+    for acct in re.findall(r"\d+\|[0-9A-F]{9}", json.dumps(T.TOOL_SPECS)):
+        rows = T.connect().execute("SELECT from_acct FROM v_agent_transactions "
+                                   "WHERE from_acct = ? OR to_acct = ? LIMIT 1", (acct, acct)).fetchall()
+        assert not rows, acct
 
 
 def test_loop_stops_after_max_turns():

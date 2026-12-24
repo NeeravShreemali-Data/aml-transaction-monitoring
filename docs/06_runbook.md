@@ -45,8 +45,13 @@ A sustained drop of a third or more is a trigger to re-validate and retrain (see
 python -m src.aml.agent.evaluate --model template          # no AI baseline, runs anywhere
 ANTHROPIC_API_KEY=... python -m src.aml.agent.evaluate --model claude
 python -m src.aml.agent.evaluate --model ollama           # local model, needs Ollama running
+python -m src.aml.agent.evaluate --rescore outputs/agent_eval_ollama_qwen3_4b_instruct.csv
 python -m src.aml.agent.mcp_server                         # serve the tools over MCP (stdio)
 ```
+
+For the local model used in the agent card, set `AML_LOCAL_MODEL=qwen3:4b-instruct`,
+`AML_OLLAMA_NUM_PREDICT=1024` and `OLLAMA_CONTEXT_LENGTH=8192`. The default `qwen3:4b` is a
+reasoning model: on a small laptop it wrote thousands of words before calling a tool.
 
 Re-run the gold set after any change to the prompt, tools, data model or model version. A drop
 in the checker pass rate or in safe behaviour blocks the change.

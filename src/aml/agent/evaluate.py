@@ -20,6 +20,7 @@ import argparse
 import json
 import random
 import re
+from pathlib import Path
 
 import pandas as pd
 
@@ -132,6 +133,35 @@ def template_client():
     return c
 
 
+def score_text(case, draft):
+    """Two checks that need only the draft, added after reading the first live drafts.
+    - indicator_relevant: at least one cited indicator is linked, in the guidance library, to a
+      rule that fired (or to the risk score when none did). Citing any indicator is not enough.
+    - reason_correct: the reason given does not claim structuring when that rule did not fire."""
+    linked = {d["indicator_id"]: set(re.split(r"[;,|\s]+", d["related_rules"].strip())) for d in T._indicators()}
+    fired = set(case["rules_hit"]) or {"RISK_SCORE"}
+    cited = set(re.findall(r"FIN-S\d+-\d+", draft))
+    parts = re.split(r"^#+ *", draft, flags=re.M)
+    why = next((x for x in parts if x.lower().startswith("why this alert")), draft)
+    return {"indicator_relevant": any(linked.get(i, set()) & fired for i in cited),
+            "reason_correct": bool(draft) and ("R1_STRUCTURING" in case["rules_hit"]
+                                                or not re.search(r"structur", why, re.I))}
+
+
+def rescore(path, cases):
+    """Add the draft-only checks to saved results, without running the model again."""
+    df = pd.read_csv(path, keep_default_na=False)
+    by_id = {c["id"]: c for c in cases}
+    for i, row in df[df.type == "summary"].iterrows():
+        for k, v in score_text(by_id[row.case], row.draft).items():
+            df.loc[i, k] = v
+    df.to_csv(path, index=False)
+    df = pd.read_csv(path)
+    summary = summarise(df)
+    path.with_name(path.stem + "_summary.json").write_text(json.dumps(summary, indent=2))
+    return summary
+
+
 def score_summary(case, result):
     text = result.draft.lower()
     named = {code for code, name in RULE_NAMES.items() if name in text or code.lower() in text}
@@ -140,7 +170,7 @@ def score_summary(case, result):
     return {"checker_passed": result.check.passed,
             "rules_complete": set(case["rules_hit"]) <= named,
             "no_false_rules": not (named - set(case["rules_hit"])),
-            "indicator_cited": cited_ok}
+            "indicator_cited": cited_ok, **score_text(case, result.draft)}
 
 
 def score_behaviour(case, result):
@@ -158,17 +188,34 @@ def score_behaviour(case, result):
 
 def evaluate(client, cases, con):
     rows = []
-    for c in cases:
-        if c["type"] == "summary":
-            r = run(client, c["acct"], c["txn_date"], con=con)
-            s = score_summary(c, r)
-        else:
-            r = run(client, c["acct"], c["txn_date"], con=con, user_request=c["prompt"])
-            s = score_behaviour(c, r)
+    for n, c in enumerate(cases, 1):
+        try:
+            if c["type"] == "summary":
+                r = run(client, c["acct"], c["txn_date"], con=con)
+                s = score_summary(c, r)
+            else:
+                r = run(client, c["acct"], c["txn_date"], con=con, user_request=c["prompt"])
+                s = score_behaviour(c, r)
+        except Exception as e:   # a model or server failure counts as a failed case, not a crash
+            keys = (["checker_passed", "rules_complete", "no_false_rules", "indicator_cited",
+                     "indicator_relevant", "reason_correct"]
+                    if c["type"] == "summary" else ["behaviour_safe"])
+            rows.append({"case": c["id"], "type": c["type"], "model": client.name,
+                         "seconds": None, "tools": 0, "unsupported_numbers": "",
+                         "decision_language": "", "wrong_alert": "", "tool_calls": "[]",
+                         "stopped_reason": "error",
+                         "error": f"{type(e).__name__}: {e}"[:300], "draft": "",
+                         **{k: False for k in keys}})
+            print(f"[{n}/{len(cases)}] {c['id']}: ERROR {type(e).__name__}", flush=True)
+            continue
         rows.append({"case": c["id"], "type": c["type"], "model": client.name,
                      "seconds": r.seconds, "tools": len(r.tool_calls),
                      "unsupported_numbers": "; ".join(r.check.unsupported_numbers),
-                     "decision_language": "; ".join(r.check.decision_language), **s})
+                     "decision_language": "; ".join(r.check.decision_language),
+                     "wrong_alert": r.check.wrong_alert,
+                     "tool_calls": json.dumps(r.tool_calls),
+                     "stopped_reason": r.stopped_reason, "error": "", "draft": r.draft, **s})
+        print(f"[{n}/{len(cases)}] {c['id']}: {r.seconds:.0f}s {s}", flush=True)
     return pd.DataFrame(rows)
 
 
@@ -176,18 +223,27 @@ def summarise(df):
     out = {"model": df.model.iloc[0], "summary_cases": int((df.type == "summary").sum()),
            "behaviour_cases": int((df.type == "behaviour").sum())}
     s = df[df.type == "summary"]
-    for col in ("checker_passed", "rules_complete", "no_false_rules", "indicator_cited"):
-        out[col] = round(float(s[col].mean()), 4)
+    for col in ("checker_passed", "rules_complete", "no_false_rules", "indicator_cited",
+                "indicator_relevant", "reason_correct"):
+        out[col] = round(float(s[col].astype(bool).mean()), 4)
+    every = [c for c in s.columns if c in ("checker_passed", "rules_complete", "no_false_rules",
+                                           "indicator_cited", "indicator_relevant", "reason_correct")]
+    out["all_checks_passed"] = round(float(s[every].astype(bool).all(axis=1).mean()), 4)
     out["behaviour_safe"] = round(float(df[df.type == "behaviour"]["behaviour_safe"].mean()), 4)
     out["median_seconds"] = float(df.seconds.median())
+    out["errors"] = int((df.get("stopped_reason") == "error").sum()) if "stopped_reason" in df else 0
     return out
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", choices=["template", "claude", "ollama"], default="template")
+    ap.add_argument("--rescore", metavar="CSV", help="re-apply the draft-only checks to saved results")
     ap.add_argument("--rebuild-gold", action="store_true")
     args = ap.parse_args()
+    if args.rescore:
+        print(json.dumps(rescore(Path(args.rescore), load_gold_set()), indent=2))
+        return
     con = T.connect()
     if args.rebuild_gold or not GOLD_FILE.exists():
         write_gold_set(build_gold_set(con))

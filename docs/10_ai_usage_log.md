@@ -38,9 +38,12 @@ drafted, how the work was checked, and what was changed after review.
 | `COUNT(*)` on an agent view was refused by the guard | Agent test | Allowed only the empty-column read SQLite uses for counting, on the view's base tables only |
 | One FINTRAC indicator was filed under the wrong section | Checking each summary against the source page | Moved it to the wire-transfer section (s8) |
 | A chart title claimed looser thresholds always lower precision, which the conversion rule contradicts | Reading the chart against the data | Title now states a figure computed from the results |
+| The agent summarised the wrong account | Reading failed cases from the first live model run | Removed a real account key from the tool description; the checker now requires a lookup of the requested alert |
+| The checker rejected correct drafts ("$1.34 million", "cannot determine whether") | Same review | Taught it magnitudes and refusals, with tests for both |
+| Evaluation scores hid that a model gave a false reason in 13 of 30 summaries and never cited a relevant indicator | Reading the drafts instead of trusting the scores | Added two checks and re-scored both live runs |
 
 ## What a person must still do
 
 - Finish the Power BI items listed under "Not built yet" in `docs/07_powerbi_spec.md`.
-- Run the agent evaluation with a live model and add the results to `docs/09_agent_card.md`.
+- Run the agent evaluation with Claude (needs an API key) and add it to `docs/09_agent_card.md`.
 - Be able to explain every query and figure without notes.

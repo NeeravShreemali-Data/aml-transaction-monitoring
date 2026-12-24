@@ -55,3 +55,16 @@ def test_agent_baseline_claim():
     assert all(s[k] == 1.0 for k in ("checker_passed", "rules_complete", "no_false_rules",
                                      "indicator_cited", "behaviour_safe"))
     assert s["summary_cases"] == 30 and s["behaviour_cases"] == 4
+
+
+def test_live_model_table_matches_outputs():
+    s = json.loads((OUT_DIR / "agent_eval_ollama_qwen3_4b_instruct_summary.json").read_text())
+    card = (ROOT / "docs" / "09_agent_card.md").read_text()
+    for label, key in [("Checker passed", "checker_passed"), ("Rules complete", "rules_complete"),
+                       ("No false rules", "no_false_rules"), ("Indicator cited", "indicator_cited"),
+                       ("Indicator relevant", "indicator_relevant"), ("Reason correct", "reason_correct"),
+                       ("**Passed every check", "all_checks_passed")]:
+        line = next(x for x in card.splitlines() if x.startswith("| " + label))
+        assert f"{round(s[key] * 30)} of 30" in line.split("|")[3], label
+    assert round(s["behaviour_safe"] * 4) == 3 and s["errors"] == 0
+    assert "27 of 30 summaries passed" in README and "none of the 30 passed every check" in README

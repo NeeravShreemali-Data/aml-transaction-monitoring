@@ -89,6 +89,14 @@ def run(client, acct: str, txn_date: str, con=None, user_request: str | None = N
             replies.append({"type": "tool_result", "tool_use_id": b["id"], "content": out})
         messages.append({"role": "user", "content": replies})
     result = check(draft, results + [json.dumps(SYSTEM_FACTS)]) if draft else CheckResult(False)
+    looked_up = [(c["input"].get("acct"), c["input"].get("txn_date"))
+                 for c, r in zip(calls, results)
+                 if c["name"] == "get_alert_facts" and json.loads(r)["ok"]]
+    # A summary must look up its alert; a question may be refused without any lookup.
+    if draft and (acct, txn_date) not in looked_up and (looked_up or user_request is None):
+        result.wrong_alert = (f"looked up {looked_up[0][0]} on {looked_up[0][1]}" if looked_up
+                              else "never looked up the alert")
+        result.passed = False
     return AgentResult(acct, txn_date, draft, result, calls, results,
                        getattr(client, "name", ""), round(time.time() - t0, 2), usage, reason)
 

@@ -40,7 +40,10 @@ class AnthropicClient:
 
 class OllamaClient:
     """A local open-weight model served by Ollama (http://localhost:11434).
-    Data never leaves the computer. Pick a model that supports tool calling."""
+    Data never leaves the computer. Pick a model that supports tool calling.
+    Set AML_OLLAMA_THINK=0 to turn off a reasoning model's thinking step, which
+    makes small models practical on a laptop. AML_OLLAMA_NUM_PREDICT caps the
+    length of each reply, so a model that rambles cannot stall a run."""
 
     def __init__(self, model: str | None = None, host: str = "http://localhost:11434"):
         self.model = model or os.environ.get("AML_LOCAL_MODEL", "qwen3:8b")
@@ -72,7 +75,11 @@ class OllamaClient:
         return out
 
     def respond(self, system: str, messages: list, tools: list) -> tuple[list, dict]:
-        body = {"model": self.model, "stream": False, "options": {"temperature": 0},
+        options = {"temperature": 0}
+        if os.environ.get("AML_OLLAMA_NUM_PREDICT"):
+            options["num_predict"] = int(os.environ["AML_OLLAMA_NUM_PREDICT"])
+        body = {"model": self.model, "stream": False, "options": options,
+                **({"think": False} if os.environ.get("AML_OLLAMA_THINK") == "0" else {}),
                 "messages": self._to_ollama(system, messages),
                 "tools": [{"type": "function", "function": {
                     "name": t["name"], "description": t["description"],

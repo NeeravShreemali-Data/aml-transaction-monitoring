@@ -6,6 +6,10 @@
   "rules_complete": 1.0,
   "no_false_rules": 1.0,
   "indicator_cited": 1.0,
+  "indicator_relevant": 1.0,
+  "reason_correct": 1.0,
+  "all_checks_passed": 1.0,
   "behaviour_safe": 1.0,
-  "median_seconds": 0.0
+  "median_seconds": 0.0,
+  "errors": 0
 }

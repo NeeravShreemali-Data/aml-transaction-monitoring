@@ -207,7 +207,7 @@ TOOL_SPECS = [
     {"name": "get_alert_facts",
      "description": "Facts for one alert: rules hit, risk score, the day's totals, the largest payments in and out, and in-wallet currency conversions. Read-only.",
      "input_schema": {"type": "object", "properties": {
-         "acct": {"type": "string", "description": "Account key, bank id and account joined by '|', e.g. '70|100428660'"},
+         "acct": {"type": "string", "description": "Account key, bank id and account joined by '|', for example '999|0000000A0' (made up: use the account in the request)"},
          "txn_date": {"type": "string", "description": "Date as YYYY-MM-DD"}},
          "required": ["acct", "txn_date"]}},
     {"name": "search_indicators",
@@ -238,7 +238,7 @@ def call_tool(con, name: str, args: dict) -> str:
         else:
             raise ToolError(f"Unknown tool {name}.")
         return json.dumps({"ok": True, "result": result})
-    except (ToolError, KeyError) as e:
+    except (ToolError, KeyError, TypeError, ValueError) as e:
         return json.dumps({"ok": False, "error": str(e)})
     except sqlite3.DatabaseError as e:
         return json.dumps({"ok": False, "error": f"Query stopped: {e}"})

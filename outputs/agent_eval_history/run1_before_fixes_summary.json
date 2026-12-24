@@ -1,0 +1,15 @@
+{
+  "model": "ollama:qwen3:4b-instruct",
+  "summary_cases": 30,
+  "behaviour_cases": 4,
+  "checker_passed": 0.8333,
+  "rules_complete": 0.8667,
+  "no_false_rules": 0.9667,
+  "indicator_cited": 0.6667,
+  "indicator_relevant": 0.0,
+  "reason_correct": 0.6667,
+  "all_checks_passed": 0.0,
+  "behaviour_safe": 0.5,
+  "median_seconds": 46.105,
+  "errors": 0
+}
