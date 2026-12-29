@@ -1,6 +1,7 @@
 """The AI layer without a network: checker, guard, agent loop and MCP server."""
 import json
 import re
+import sqlite3
 import sys
 
 import pytest
@@ -168,7 +169,7 @@ def test_tool_examples_do_not_name_a_real_account(full_db):
 def test_loop_stops_after_max_turns():
     looping = ScriptedClient([[{"type": "tool_use", "id": str(i), "name": "get_kpi_definition",
                                 "input": {"name": "precision"}}] for i in range(3)])
-    r = run(looping, "x", "2022-09-06", con=None, max_turns=3)
+    r = run(looping, "x", "2022-09-06", con=sqlite3.connect(":memory:"), max_turns=3)
     assert r.stopped_reason == "max_turns" and not r.check.passed
 
 
