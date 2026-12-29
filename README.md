@@ -144,3 +144,7 @@ powerbi/        Power BI report (.pbix) and its model as a TMDL script
 
 Built with an AI coding assistant; what it did and how the work was checked is in
 [docs/10_ai_usage_log.md](docs/10_ai_usage_log.md).
+
+---
+
+**Neerav Shreemali** · [Portfolio](https://neerav-shreemali.pages.dev/) · [LinkedIn](https://www.linkedin.com/in/neerav-shreemali-75333b152/) · [GitHub](https://github.com/NeeravShreemali-Data)
